@@ -3,52 +3,246 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KINGDOM FEET — Accès Fondateur</title>
+<title>KINGDOM FEET — Accès Fondateur | Marche. Conquiers. Règne.</title>
+<meta name="description" content="KINGDOM FEET, le jeu GPS où chaque rue que tu marches devient ton territoire. Accès Fondateur : le jeu en avant-première, le statut Fondateur à vie, 12 mois Premium inclus.">
+<link rel="icon" href="assets/logo.png">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:#0b0e1a; color:#f2f0e6; font-family: Georgia, 'Times New Roman', serif; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 22px 64px; text-align:center; }
-  .couronne { font-size: 54px; }
-  h1 { font-size: 44px; letter-spacing: 4px; color:#d4af37; margin: 10px 0 4px; }
-  .slogan { font-size: 20px; font-style: italic; color:#cbbd7f; margin-bottom: 28px; }
-  p { font-size: 17px; line-height: 1.6; margin-bottom: 16px; }
-  .boite { background:#141830; border:1px solid #d4af37; border-radius:12px; padding:26px 24px; margin:28px 0; text-align:left; }
-  .boite h2 { color:#d4af37; font-size:21px; margin-bottom:14px; text-align:center; }
-  .boite li { font-size:16px; line-height:1.55; margin: 8px 0 8px 20px; }
-  .prix { font-size: 40px; color:#d4af37; font-weight:bold; margin: 8px 0 2px; }
-  .prix-note { font-size: 14px; color:#a99f7a; margin-bottom: 20px; }
-  .bouton { display:inline-block; background:#d4af37; color:#0b0e1a; font-size:19px; font-weight:bold; padding:16px 38px; border-radius:10px; text-decoration:none; }
-  .bouton:hover { background:#e8c95a; }
-  .note { font-size: 14px; color:#9d9682; margin-top: 22px; line-height:1.55; }
-  .pied { margin-top: 44px; font-size: 13px; color:#6f6a58; }
+  :root{
+    --nuit:#0b0e1a; --nuit2:#10142a; --carte:#141830;
+    --or:#d4af37; --or-clair:#e8c95a; --or-doux:#cbbd7f;
+    --texte:#f2f0e6; --gris:#9d9682;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--nuit);color:var(--texte);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+  h1,h2,.serif{font-family:Georgia,"Playfair Display","Times New Roman",serif}
+  img{display:block;max-width:100%}
+  a{text-decoration:none}
+
+  /* ---------- Révélation au défilement ---------- */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.visible{opacity:1;transform:none}
+  .reveal.gauche{transform:translateX(-44px)}
+  .reveal.droite{transform:translateX(44px)}
+  .reveal.gauche.visible,.reveal.droite.visible{transform:none}
+  .delai1{transition-delay:.12s}.delai2{transition-delay:.24s}.delai3{transition-delay:.36s}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;text-align:center;padding:72px 22px 84px;overflow:hidden;
+    background:
+      linear-gradient(180deg,rgba(11,14,26,.82) 0%,rgba(11,14,26,.68) 45%,var(--nuit) 100%),
+      url("assets/fond-carte.jpg") center/cover no-repeat;}
+  .hero::after{content:"";position:absolute;left:50%;bottom:-160px;transform:translateX(-50%);
+    width:640px;height:320px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(212,175,55,.28),transparent 70%);filter:blur(10px)}
+  .hero-logo{width:168px;height:168px;margin:0 auto 10px;border-radius:36px;position:relative;z-index:1;
+    box-shadow:0 0 0 1px rgba(212,175,55,.55),0 0 55px rgba(212,175,55,.45),0 24px 60px rgba(0,0,0,.6);
+    animation:flotte 5s ease-in-out infinite}
+  @keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .hero h1{font-size:clamp(40px,8.5vw,68px);letter-spacing:7px;color:var(--or);position:relative;z-index:1;
+    text-shadow:0 0 34px rgba(212,175,55,.35)}
+  .slogan{font-family:Georgia,serif;font-style:italic;font-size:clamp(19px,4.4vw,26px);color:var(--or-doux);margin:8px 0 24px;position:relative;z-index:1}
+  .hero p{max-width:620px;margin:0 auto 16px;font-size:17.5px;line-height:1.65;position:relative;z-index:1}
+  .hero p strong{color:var(--or-clair)}
+  .cta{display:inline-block;background:linear-gradient(180deg,var(--or-clair),var(--or));color:#14100a;
+    font-size:19px;font-weight:800;letter-spacing:.4px;padding:17px 42px;border-radius:12px;margin-top:14px;position:relative;z-index:1;
+    box-shadow:0 10px 34px rgba(212,175,55,.35);transition:transform .25s ease,box-shadow .25s ease;
+    animation:pulse 2.6s ease-in-out infinite}
+  .cta:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 44px rgba(212,175,55,.5)}
+  @keyframes pulse{0%,100%{box-shadow:0 10px 34px rgba(212,175,55,.30)}50%{box-shadow:0 10px 44px rgba(212,175,55,.55)}}
+  .cta-note{font-size:13.5px;color:var(--gris);margin-top:12px;position:relative;z-index:1}
+  .hero .telephones{display:flex;justify-content:center;gap:22px;margin-top:46px;flex-wrap:wrap;position:relative;z-index:1}
+  .hero-video{margin:54px auto 0;max-width:330px;position:relative;z-index:1}
+  .hero-video .cadre-video{border:1px solid rgba(212,175,55,.65);border-radius:20px;padding:8px;background:rgba(20,24,48,.75);
+    box-shadow:0 0 44px rgba(212,175,55,.22),0 24px 60px rgba(0,0,0,.55)}
+  .hero-video video{width:100%;border-radius:14px;display:block}
+  .hero-video figcaption{font-family:Georgia,serif;font-style:italic;color:var(--or-doux);font-size:15px;margin-top:12px}
+
+  /* ---------- Téléphone ---------- */
+  .tel{width:218px;background:#05070f;border:1px solid rgba(212,175,55,.5);border-radius:38px;padding:10px 10px 14px;
+    box-shadow:0 24px 50px rgba(0,0,0,.6),0 0 26px rgba(212,175,55,.14);transition:transform .4s ease,box-shadow .4s ease}
+  .tel:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 34px 64px rgba(0,0,0,.65),0 0 40px rgba(212,175,55,.28)}
+  .tel .encoche{width:82px;height:6px;border-radius:3px;background:#232842;margin:2px auto 9px}
+  .tel img{border-radius:27px;width:100%}
+  .tel.petit{width:188px}
+
+  /* ---------- Bande chiffres ---------- */
+  .chiffres{display:flex;justify-content:center;gap:0;flex-wrap:wrap;border-top:1px solid rgba(212,175,55,.25);border-bottom:1px solid rgba(212,175,55,.25);background:var(--nuit2)}
+  .chiffre{flex:1 1 180px;text-align:center;padding:26px 12px}
+  .chiffre .n{font-family:Georgia,serif;font-size:32px;color:var(--or)}
+  .chiffre .l{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gris);margin-top:4px}
+
+  /* ---------- Sections ---------- */
+  section{padding:76px 22px}
+  .contenu{max-width:1060px;margin:0 auto}
+  .sur-titre{text-align:center;letter-spacing:4px;font-size:13px;text-transform:uppercase;color:var(--or);margin-bottom:10px}
+  h2{text-align:center;font-size:clamp(28px,5.6vw,42px);color:var(--texte);margin-bottom:14px}
+  h2 .or{color:var(--or)}
+  .intro{text-align:center;color:#d8d3c0;max-width:640px;margin:0 auto 44px;font-size:16.5px;line-height:1.65}
+  .filet{width:74px;height:2px;background:linear-gradient(90deg,transparent,var(--or),transparent);margin:16px auto 0}
+
+  .etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px;justify-items:center}
+  .etape{text-align:center;max-width:270px}
+  .etape .tel{margin:0 auto 20px}
+  .etape .num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;
+    border:1px solid var(--or);color:var(--or);font-family:Georgia,serif;font-size:19px;margin-bottom:12px;background:rgba(212,175,55,.08)}
+  .etape h3{font-family:Georgia,serif;font-size:21px;color:var(--or-clair);margin-bottom:8px}
+  .etape p{font-size:15px;line-height:1.6;color:#d8d3c0}
+
+  /* ---------- Offre ---------- */
+  .offre-fond{background:linear-gradient(180deg,var(--nuit) 0%,#0e1122 50%,var(--nuit) 100%)}
+  .offre{max-width:760px;margin:0 auto;background:linear-gradient(180deg,#171b36,var(--carte));border:1px solid var(--or);border-radius:20px;
+    padding:44px 34px;box-shadow:0 0 60px rgba(212,175,55,.16),0 30px 70px rgba(0,0,0,.5);position:relative;overflow:hidden}
+  .offre::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 220px at 50% -60px,rgba(212,175,55,.22),transparent 70%);pointer-events:none}
+  .offre h2{margin-bottom:4px}
+  .offre .prix{text-align:center;font-family:Georgia,serif;font-size:58px;color:var(--or);margin:10px 0 2px;text-shadow:0 0 30px rgba(212,175,55,.35)}
+  .offre .prix-note{text-align:center;font-size:14px;color:var(--gris);margin-bottom:26px}
+  .offre ul{list-style:none;max-width:520px;margin:0 auto 30px}
+  .offre li{font-size:16.5px;line-height:1.55;padding:11px 0 11px 36px;position:relative;border-bottom:1px solid rgba(212,175,55,.14)}
+  .offre li:last-child{border-bottom:none}
+  .offre li::before{content:"♛";position:absolute;left:2px;top:10px;color:var(--or);font-size:18px}
+  .offre li strong{color:var(--or-clair)}
+  .offre .centre{text-align:center;position:relative}
+
+  /* ---------- Galerie ---------- */
+  .galerie{display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
+
+  /* ---------- Bande coureurs ---------- */
+  .bande{position:relative;text-align:center;padding:96px 22px;
+    background:linear-gradient(180deg,rgba(11,14,26,.88),rgba(11,14,26,.72) 50%,rgba(11,14,26,.92)),url("assets/fond-coureurs.jpg") center/cover no-repeat}
+  .bande .grand{font-family:Georgia,serif;font-size:clamp(26px,5.4vw,40px);color:var(--texte);max-width:760px;margin:0 auto;line-height:1.35}
+  .bande .grand .or{color:var(--or)}
+
+  /* ---------- Note + pied ---------- */
+  .note{max-width:680px;margin:0 auto;text-align:center;font-size:14.5px;color:var(--gris);line-height:1.65}
+  .note strong{color:#cfc9ae}
+  footer{border-top:1px solid rgba(212,175,55,.22);padding:34px 22px 44px;text-align:center;background:var(--nuit2)}
+  footer img{width:54px;height:54px;border-radius:14px;margin:0 auto 12px;box-shadow:0 0 18px rgba(212,175,55,.35)}
+  footer .nom{font-family:Georgia,serif;letter-spacing:3px;color:var(--or);font-size:15px}
+  footer p{font-size:13px;color:var(--gris);margin-top:6px}
+  @media (max-width:560px){ .tel{width:196px} .offre{padding:36px 22px} }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="couronne">👑</div>
-  <h1>KINGDOM FEET</h1>
-  <div class="slogan">Marche. Conquiers. Règne.</div>
-  <p>Le jeu GPS où <strong>chaque rue que tu marches devient ton territoire</strong>. Pars de chez toi, parcours ta ville, capture des zones, défends ton royaume contre les autres marcheurs.</p>
-  <p>Le jeu est prêt. Avant sa sortie officielle sur le Play Store, on ouvre les portes à un premier cercle : <strong>les Fondateurs</strong>.</p>
 
-  <div class="boite">
-    <h2>👑 ACCÈS FONDATEUR</h2>
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <img class="hero-logo" src="assets/logo.png" alt="Logo KINGDOM FEET — empreinte dorée surmontée d'une couronne">
+  <h1>KINGDOM&nbsp;FEET</h1>
+  <div class="slogan">Marche. Conquiers. Règne.</div>
+  <p>Le jeu GPS où <strong>chaque rue que tu marches devient ton territoire</strong>. Pars de chez toi, parcours ta ville, capture des zones et défends ton royaume contre les autres marcheurs.</p>
+  <p>Le jeu est prêt. Avant sa sortie officielle sur le Play Store, on ouvre les portes à un premier cercle : <strong>les Fondateurs</strong>.</p>
+  <a class="cta" href="https://payhip.com/b/xHnTI">Devenir Fondateur — 39,99&nbsp;$</a>
+  <div class="cta-note">Paiement unique — aucun abonnement caché. Taxes en sus.</div>
+
+  <div class="telephones">
+    <div class="tel reveal gauche"><div class="encoche"></div><img src="assets/ecran-01-carte.png" alt="Carte du jeu KINGDOM FEET — ton territoire en temps réel"></div>
+    <div class="tel reveal droite delai1"><div class="encoche"></div><img src="assets/ecran-02-royaume.png" alt="Écran Royaume de KINGDOM FEET"></div>
+  </div>
+
+  <figure class="hero-video reveal">
+    <div class="cadre-video">
+      <video controls preload="metadata" poster="assets/ecran-01-carte.png" playsinline>
+        <source src="assets/video-presentation.mp4" type="video/mp4">
+      </video>
+    </div>
+    <figcaption>Le jeu en 40 secondes — regarde, écoute, puis prends ta couronne.</figcaption>
+  </figure>
+</header>
+
+<!-- ================= CHIFFRES ================= -->
+<div class="chiffres">
+  <div class="chiffre reveal"><div class="n">39,99&nbsp;$</div><div class="l">Paiement unique</div></div>
+  <div class="chiffre reveal delai1"><div class="n">À vie</div><div class="l">Statut Fondateur</div></div>
+  <div class="chiffre reveal delai2"><div class="n">12 mois</div><div class="l">Premium inclus</div></div>
+  <div class="chiffre reveal delai3"><div class="n">1 ville</div><div class="l">Ton royaume</div></div>
+</div>
+
+<!-- ================= COMMENT ÇA MARCHE ================= -->
+<section>
+  <div class="contenu">
+    <div class="sur-titre reveal">Le jeu</div>
+    <h2 class="reveal">Comment ça <span class="or">marche</span></h2>
+    <div class="filet reveal"></div>
+    <p class="intro reveal">Pas de manette, pas de canapé. Ton terrain de jeu, c'est ta ville — et tes jambes sont ton armée.</p>
+    <div class="etapes">
+      <div class="etape reveal">
+        <div class="tel petit"><div class="encoche"></div><img src="assets/ecran-01-carte.png" alt="Étape 1 — pars marcher, la carte suit tes pas"></div>
+        <div class="num">1</div>
+        <h3>Pars marcher</h3>
+        <p>Ouvre le jeu, sors de chez toi. La carte suit chacun de tes pas, en temps réel.</p>
+      </div>
+      <div class="etape reveal delai1">
+        <div class="tel petit"><div class="encoche"></div><img src="assets/ecran-02-royaume.png" alt="Étape 2 — les zones parcourues deviennent ton royaume"></div>
+        <div class="num">2</div>
+        <h3>Capture des zones</h3>
+        <p>Chaque rue que tu parcours se colore à ton nom. Ton royaume grandit à chaque sortie.</p>
+      </div>
+      <div class="etape reveal delai2">
+        <div class="tel petit"><div class="encoche"></div><img src="assets/ecran-03-classement.png" alt="Étape 3 — le classement des marcheurs de ta ville"></div>
+        <div class="num">3</div>
+        <h3>Défends ta couronne</h3>
+        <p>Les autres marcheurs veulent tes zones. Grimpe au classement et garde ta couronne.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OFFRE FONDATEUR ================= -->
+<section class="offre-fond">
+  <div class="offre reveal">
+    <div class="sur-titre">Accès anticipé</div>
+    <h2>L'Accès <span class="or">Fondateur</span></h2>
+    <div class="prix">39,99&nbsp;$</div>
+    <div class="prix-note">Paiement unique — aucun abonnement caché. Taxes en sus.</div>
     <ul>
       <li>Le jeu Android <strong>immédiatement</strong>, avant tout le monde</li>
       <li>Le statut <strong>Fondateur à vie</strong> : couronne fondateur et territoire de départ bonifié</li>
-      <li><strong>12 mois d'abonnement Premium inclus</strong> (valeur régulière : 9,99 $/mois)</li>
+      <li><strong>12 mois d'abonnement Premium inclus</strong> (valeur régulière : 9,99&nbsp;$/mois)</li>
       <li>Ton nom dans les <strong>crédits fondateurs</strong> du jeu</li>
     </ul>
-    <div style="text-align:center">
-      <div class="prix">39,99 $</div>
-      <div class="prix-note">Paiement unique — aucun abonnement caché. Taxes en sus.</div>
-      <a class="bouton" href="ACHAT_URL_A_REMPLACER">Devenir Fondateur</a>
+    <div class="centre">
+      <a class="cta" href="https://payhip.com/b/xHnTI">Devenir Fondateur</a>
     </div>
   </div>
+</section>
 
-  <p class="note">À savoir : l'accès anticipé est offert sur <strong>Android seulement</strong> pour l'instant — la version iPhone arrivera avec la sortie officielle. Produit numérique livré par courriel (lien de téléchargement + instructions), aucun envoi postal. Chaque achat finance directement la sortie officielle du jeu : compte Play Store, serveurs et prochaines saisons.</p>
+<!-- ================= GALERIE ================= -->
+<section>
+  <div class="contenu">
+    <div class="sur-titre reveal">En images</div>
+    <h2 class="reveal">Le royaume, <span class="or">écran par écran</span></h2>
+    <div class="filet reveal"></div>
+    <p class="intro reveal">De vrais écrans du jeu, tels que tu les verras sur ton téléphone.</p>
+    <div class="galerie">
+      <div class="tel petit reveal"><div class="encoche"></div><img src="assets/ecran-04-profil.png" alt="Ton profil de marcheur KINGDOM FEET"></div>
+      <div class="tel petit reveal delai1"><div class="encoche"></div><img src="assets/ecran-05-defis.png" alt="Les défis quotidiens de KINGDOM FEET"></div>
+      <div class="tel petit reveal delai2"><div class="encoche"></div><img src="assets/ecran-06-fin-marche.png" alt="Résumé de fin de marche KINGDOM FEET"></div>
+    </div>
+  </div>
+</section>
 
-  <div class="pied">KINGDOM FEET — un jeu de Yntreprises compagnie, Québec, Canada.</div>
+<!-- ================= BANDE ================= -->
+<div class="bande">
+  <p class="grand reveal">« Ta ville t'attend. <span class="or">Chaque pas est une conquête.</span> »</p>
 </div>
+
+<!-- ================= NOTE HONNÊTE ================= -->
+<section>
+  <p class="note reveal">À savoir : l'accès anticipé est offert sur <strong>Android seulement</strong> pour l'instant — la version iPhone arrivera avec la sortie officielle. Produit numérique livré par courriel (lien de téléchargement + instructions), aucun envoi postal. Chaque achat finance directement la sortie officielle du jeu : compte Play Store, serveurs et prochaines saisons.</p>
+</section>
+
+<footer>
+  <img src="assets/logo.png" alt="Logo KINGDOM FEET">
+  <div class="nom">KINGDOM FEET</div>
+  <p>Un jeu de Yntreprises compagnie, Québec, Canada.</p>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    for(const e of entries){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } }
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
